@@ -7,3 +7,4 @@ qogir-gtk-theme
 qt6ct-kde
 redhat-fonts
 sddm-silent-theme
+vscodium-bin

@@ -1,3 +1,4 @@
+
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
@@ -28,22 +29,30 @@ hl.bind(
 hl.bind("switch:off:Lid Switch", hl.dsp.dpms({ action = "enable" }), { locked = true })
 
 -- Quickshell notch. The IPC target keeps compositor binds independent of UI internals.
-hl.bind(hyper .. " + C", hl.dsp.exec_cmd("qs ipc call notch toggle control"))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc call notch toggle launcher"))
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("qs ipc call notch toggle clipboard"))
-hl.bind(hyper .. " + slash", hl.dsp.exec_cmd("qs ipc call notch toggle todo"))
-hl.bind(hyper .. " + N", hl.dsp.exec_cmd("qs ipc call notch toggle notes"))
-hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("qs ipc call notch toggle theme"))
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs ipc call notch toggle wallpaper"))
-hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("qs ipc call notch toggle capture"))
-hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("qs ipc call notch toggle power"))
-hl.bind("ALT + V", hl.dsp.exec_cmd("qs ipc call notch toggleVolume"))
+--Switch between shell style
+hl.bind("CTRL + ALT + C", hl.dsp.exec_cmd("~/.config/minos/switch-quickshell.sh"))
 
--- Direct capture shortcuts.
-hl.bind("ALT + SHIFT + 1", hl.dsp.exec_cmd("qs ipc call capture screenshot full"))
-hl.bind("ALT + SHIFT + 2", hl.dsp.exec_cmd("qs ipc call capture screenshot window"))
-hl.bind("ALT + SHIFT + 3", hl.dsp.exec_cmd("qs ipc call capture screenshot region"))
-hl.bind("ALT + SHIFT + 4", hl.dsp.exec_cmd("qs ipc call capture toggleRecording"))
+
+local qsIPC = "~/.config/minos/quickshell-ipc.sh "
+
+-- Notch panels
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(qsIPC .. "notch toggle control"))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(qsIPC .. "notch toggle launcher"))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(qsIPC .. "notch toggle clipboard"))
+hl.bind(hyper .. " + slash", hl.dsp.exec_cmd(qsIPC .. "notch toggle todo"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(qsIPC .. "notch toggle notes"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(qsIPC .. "notch toggle theme"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(qsIPC .. "notch toggle wallpaper"))
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(qsIPC .. "notch toggle capture"))
+hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd(qsIPC .. "notch toggle power"))
+hl.bind("ALT + V", hl.dsp.exec_cmd(qsIPC .. "notch toggleVolume"))
+hl.bind("ALT + M", hl.dsp.exec_cmd("qs --path ~/.config/quickshell-modern ipc call notch toggle music"))
+-- Direct capture shortcuts
+hl.bind("ALT + SHIFT + 1", hl.dsp.exec_cmd(qsIPC .. "capture screenshot full"))
+hl.bind("ALT + SHIFT + 2", hl.dsp.exec_cmd(qsIPC .. "capture screenshot window"))
+hl.bind("ALT + SHIFT + 3", hl.dsp.exec_cmd(qsIPC .. "capture screenshot region"))
+hl.bind("ALT + SHIFT + 4", hl.dsp.exec_cmd(qsIPC .. "capture toggleRecording"))
+
 
 hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + minus", hl.dsp.window.resize({ x = -100, y = 0, relative = true }))
@@ -55,8 +64,14 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- 	mainMod .. " + M",
 -- 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 -- )
+
+hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd(
+    "qs --path ~/.config/quickshell-modern ipc call notch toggle notifications"
+))
+
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("ryotunes"))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + V", hl.dsp.layout("togglesplit"))
 -- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))

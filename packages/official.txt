@@ -86,3 +86,17 @@ xdg-desktop-portal-gtk
 xdg-user-dirs
 xdg-utils
 xorg-xwayland
+curl
+obs-studio
+ark
+libreoffice-fresh
+nano
+pacman-contrib
+qbittorrent
+rtorrent
+qemu-full
+dnsmasq
+virt-manager
+virt-viewer
+zram-generator
+sudo
